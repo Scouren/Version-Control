@@ -1,0 +1,14 @@
+schemify-listing 1
+publisher scouren
+license MIT
+categories version-control
+summary Source control pane, change marks in the Explorer, diffs and blame for git, Jujutsu, Mercurial, Subversion and Perforce.
+icon icon.png
+grant spawn:jj Runs jj to read a Jujutsu project's status, diffs and history
+grant spawn:git Runs git to read a git project's status, diffs and history, and git config for the merge driver
+grant spawn:hg Runs hg to read a Mercurial project's status, diffs and history
+grant spawn:svn Runs svn to read a Subversion project's status, diffs and history
+grant spawn:p4 Runs p4 to read a Perforce workspace's status, diffs and history
+grant read_project Reads the design files it compares with their last committed version
+grant write_project Writes the blame file under .schemify and the merge-driver lines in .gitattributes
+grant commands Adds the Source control commands: show, refresh, diff, git.setup, vcs.show and vcs.annotate
