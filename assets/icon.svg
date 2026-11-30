@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>Version-Control</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#1A2942"/><stop offset="1" stop-color="#0B1322"/></linearGradient>
+  <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="128" cy="117.76" r="158.72"><stop offset="0" stop-color="#FF6B6B" stop-opacity="0.26"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.15" fill="#FFFFFF" fill-opacity="0.075"/></pattern>
+  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FF6B6B" fill-opacity="0.16"/><line x1="0" y1="0" x2="0" y2="10" stroke="#FF6B6B" stroke-width="3.2" stroke-opacity="0.75"/></pattern>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#dots)"/><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#glow)"/>
+<rect x="9.5" y="9.5" width="237" height="237" rx="50.5" fill="none" stroke="#FF6B6B" stroke-opacity="0.45" stroke-width="3"/>
+<path d="M88 70 V186" fill="none" stroke="#8FA3BD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" /><path d="M88 150 C88 118 168 138 168 100" fill="none" stroke="#FF6B6B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" /><circle cx="88" cy="66" r="15" fill="#0F1A2C" stroke="#8FA3BD" stroke-width="6"/><circle cx="88" cy="190" r="15" fill="#0F1A2C" stroke="#EAF1FA" stroke-width="6"/><circle cx="168" cy="84" r="17" fill="#0F1A2C" stroke="#FF6B6B" stroke-width="7"/><circle cx="88" cy="128" r="7" fill="#8FA3BD"/>
+</svg>
