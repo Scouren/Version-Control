@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds every plugin of this repository for wasm32-unknown-unknown into
-# crates/<name>/<name>.wasm (committed: a Schemify package is a prebuilt module, config spec
-# §5; Schemify pins each by commit and sha256). Fails if a module reaches 200 KB.
+# Builds the plugin of this repository for wasm32-unknown-unknown into ./version-control.wasm
+# (committed: a Schemify package is a prebuilt module at the repository root, config spec §5;
+# Schemify pins it by commit and sha256). Fails if the module reaches 400 KB.
 #
 # Reproducible: CI rebuilds the modules and fails when a committed one differs. The bytes
 # depend only on the sources, Cargo.lock and the toolchain: build in `nix develop` (its
@@ -19,7 +19,7 @@ if ! rustc -V | grep -q "^rustc $pinned\(\.0\)\? "; then
     "not match the committed ones byte for byte" >&2
 fi
 # Unit separator between flags: paths may contain spaces.
-export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$here=/Schemify-Git"$'\x1f'"--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$here=/Version-Control"$'\x1f'"--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 
 if [[ ! -x "$(rustc --print sysroot)/lib/rustlib/$host/bin/rust-lld" ]] \
    && [[ -z "${CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_LINKER:-}" ]]; then
@@ -33,13 +33,11 @@ fi
 cargo build --manifest-path "$here/Cargo.toml" --release --target wasm32-unknown-unknown --lib
 
 target="${CARGO_TARGET_DIR:-$here/target}"
-for name in git hg jj svn p4; do
-  wasm="$target/wasm32-unknown-unknown/release/$name.wasm"
-  size=$(wc -c <"$wasm")
-  if (( size >= 200 * 1024 )); then
-    echo "error: $name.wasm is $size bytes (limit 200 KB)" >&2
-    exit 1
-  fi
-  cp "$wasm" "$here/crates/$name/$name.wasm"
-  echo "$name.wasm $size bytes"
-done
+wasm="$target/wasm32-unknown-unknown/release/version_control.wasm"
+size=$(wc -c <"$wasm")
+if (( size >= 400 * 1024 )); then
+  echo "error: version-control.wasm is $size bytes (limit 400 KB)" >&2
+  exit 1
+fi
+cp "$wasm" "$here/version-control.wasm"
+echo "version-control.wasm $size bytes"

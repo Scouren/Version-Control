@@ -1,16 +1,16 @@
-//! The plugin's events (wasm only): `git.setup` here, everything else the shared driver's
-//! over the [`GIT`] row (`schemify_vcs::driver`).
+//! The plugin's events (wasm only): the detect round on `Load`, then everything the shared
+//! driver does over the system that won ([`decide`]), plus git's `git.setup`.
 //!
-//! Contents: `fn on_event` (via `export!`); private `Step`.
+//! Contents: `fn on_event` (via `export!`); private `Step`, `Probe`.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 
 use schemify_abi::guest::{self, Host};
 use schemify_abi::{Event, Level, Out};
-use schemify_vcs::backends::GIT;
 use schemify_vcs::driver;
+use schemify_vcs::{Backend, fill};
 
-use crate::with_merge_lines;
+use crate::{ORDER, decide, with_merge_lines};
 
 guest::export!(on_event);
 
@@ -32,19 +32,81 @@ enum Step {
     Attrs,
 }
 
+/// The detect round: each system's `root` command in flight and its answer.
+#[derive(Default)]
+struct Probe {
+    handles: [Option<u32>; 5],
+    found: [Option<bool>; 5],
+}
+
 thread_local! {
+    /// The system that won the project; none until the detect round settles.
+    static CHOSEN: Cell<Option<&'static Backend>> = const { Cell::new(None) };
+    /// The detect round, until [`CHOSEN`] is set.
+    static PROBE: RefCell<Probe> = RefCell::new(Probe::default());
     /// `git.setup`'s step in flight and its handle. The guest is single-threaded.
     static SETUP_STEP: Cell<Option<(u32, Step)>> = const { Cell::new(None) };
 }
 
 // ---- private ----
 
-/// The entry point `export!` names: `git.setup` and its results here, the rest the driver's.
+/// The entry point `export!` names: the detect round until a system won, then its events.
 fn on_event(ev: Event<'_>, host: &Host, out: &mut Out) {
+    let Some(b) = CHOSEN.get() else {
+        match ev {
+            Event::Load => start_probe(host, out),
+            Event::IoDone { handle, status, .. } => probed(handle, status, host, out),
+            _ => {}
+        }
+        return;
+    };
+    driven(b, ev, host, out);
+}
+
+/// Starts every system's detect command; a system with no `spawn` grant has said no.
+fn start_probe(host: &Host, out: &mut Out) {
+    PROBE.with_borrow_mut(|p| {
+        for (i, b) in ORDER.iter().enumerate() {
+            let argv = fill(b.root, "", "", "");
+            let argv: Vec<&str> = argv.iter().map(String::as_str).collect();
+            match host.spawn(&argv, b"") {
+                Ok(h) => p.handles[i] = Some(h),
+                Err(_) => p.found[i] = Some(false),
+            }
+        }
+    });
+    settle(host, out);
+}
+
+/// Takes one detect answer (any exit but 0, or a program that is not there, is a no).
+fn probed(handle: u32, status: i32, host: &Host, out: &mut Out) {
+    let hit = PROBE.with_borrow_mut(|p| {
+        let at = p.handles.iter().position(|h| *h == Some(handle))?;
+        p.found[at] = Some(status == 0);
+        Some(at)
+    });
+    if hit.is_some() {
+        settle(host, out);
+    }
+}
+
+/// Once the detect answers decide the project, starts the driver on the winner as if the
+/// plugin had just loaded.
+fn settle(host: &Host, out: &mut Out) {
+    let found = PROBE.with_borrow(|p| p.found);
+    if let Some(b) = decide(&found) {
+        CHOSEN.set(Some(b));
+        driven(b, Event::Load, host, out);
+    }
+}
+
+/// An event for the system that won: `git.setup` and its results here, the rest the driver's.
+fn driven(b: &'static Backend, ev: Event<'_>, host: &Host, out: &mut Out) {
+    let git = b.name == "git";
     match ev {
         Event::Command {
             name: "git.setup", ..
-        } => start_setup(host, out),
+        } if git => start_setup(host, out),
         Event::IoDone {
             handle,
             status,
@@ -54,7 +116,7 @@ fn on_event(ev: Event<'_>, host: &Host, out: &mut Out) {
             setup_step(host, out, step, status, bytes);
         }
         _ => {
-            let _ = driver::on_event(&GIT, SETUP, ev, host, out);
+            let _ = driver::on_event(b, if git { SETUP } else { "" }, ev, host, out);
         }
     }
 }

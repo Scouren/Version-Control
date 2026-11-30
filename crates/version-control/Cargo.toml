@@ -1,6 +1,6 @@
 [package]
-name = "schemify-p4"
-description = "The Perforce plugin for Schemify: the Source control pane, the Explorer's marks, diffs and who changed each line, for a Perforce working copy."
+name = "version-control"
+description = "Version control for Schemify: the Source control pane, the Explorer's marks, diffs and who changed each line, for git, Jujutsu, Mercurial, Subversion and Perforce."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [lib]
-name = "p4"
+name = "version_control"
 # cdylib: the wasm guest. rlib: the pure parts are unit-tested natively.
 crate-type = ["cdylib", "rlib"]
 

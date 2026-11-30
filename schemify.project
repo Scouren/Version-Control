@@ -1,0 +1,11 @@
+schemify 1 project
+
+plugin version-control path version-control.wasm
+  grant spawn:jj
+  grant spawn:git
+  grant spawn:hg
+  grant spawn:svn
+  grant spawn:p4
+  grant read_project
+  grant write_project
+  grant commands

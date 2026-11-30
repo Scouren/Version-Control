@@ -1,16 +1,16 @@
-# Schemify's version-control plugins: one wasm32 guest per VCS (plugin ABI v1), each the
-# shared driver of `schemify-vcs` over its backend row. The app embeds them as pinned
-# built-ins (git on by default; the others off until enabled in Packages).
+# Version-Control, one Schemify store package: a wasm32 guest (plugin ABI v1) that runs the
+# shared driver of `schemify-vcs` over the backend row of the system the project uses (git,
+# Jujutsu, Mercurial, Subversion or Perforce).
 [workspace]
 resolver = "3"
-members = ["crates/git", "crates/hg", "crates/jj", "crates/svn", "crates/p4"]
+members = ["crates/version-control"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 rust-version = "1.95"
-repository = "https://github.com/Scouren/Schemify-Git"
+repository = "https://github.com/Scouren/Version-Control"
 
 [workspace.dependencies]
 # Pinned to an SDK commit (Scouren/Schemify-Plugins); bump it with the SDK.

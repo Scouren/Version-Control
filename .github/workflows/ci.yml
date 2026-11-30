@@ -29,11 +29,11 @@ jobs:
       - run: nix develop -c ./build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: modules
-          path: crates/*/*.wasm
+          name: module
+          path: version-control.wasm
           if-no-files-found: error
       - name: committed modules equal the rebuild
         run: |
-          git diff --quiet -- 'crates/*/*.wasm' && exit 0
-          echo "::error::a module differs from ./build.sh output: commit the modules artifact of this run"
+          git diff --quiet -- version-control.wasm && exit 0
+          echo "::error::the module differs from ./build.sh output: commit the module artifact of this run"
           exit 1

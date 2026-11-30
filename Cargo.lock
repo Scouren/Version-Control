@@ -13,50 +13,18 @@ version = "1.0.1"
 source = "git+https://github.com/Scouren/Schemify-Plugins?rev=e0ea3a2686f695790bbae318d5a931482c8e8627#e0ea3a2686f695790bbae318d5a931482c8e8627"
 
 [[package]]
-name = "schemify-git"
-version = "0.1.0"
-dependencies = [
- "schemify-abi",
- "schemify-vcs",
-]
-
-[[package]]
-name = "schemify-hg"
-version = "0.1.0"
-dependencies = [
- "schemify-abi",
- "schemify-vcs",
-]
-
-[[package]]
-name = "schemify-jj"
-version = "0.1.0"
-dependencies = [
- "schemify-abi",
- "schemify-vcs",
-]
-
-[[package]]
-name = "schemify-p4"
-version = "0.1.0"
-dependencies = [
- "schemify-abi",
- "schemify-vcs",
-]
-
-[[package]]
-name = "schemify-svn"
-version = "0.1.0"
-dependencies = [
- "schemify-abi",
- "schemify-vcs",
-]
-
-[[package]]
 name = "schemify-vcs"
 version = "1.0.1"
 source = "git+https://github.com/Scouren/Schemify-Plugins?rev=e0ea3a2686f695790bbae318d5a931482c8e8627#e0ea3a2686f695790bbae318d5a931482c8e8627"
 dependencies = [
  "schemify-abi",
  "schemify-format",
+]
+
+[[package]]
+name = "version-control"
+version = "0.1.0"
+dependencies = [
+ "schemify-abi",
+ "schemify-vcs",
 ]
