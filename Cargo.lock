@@ -4,18 +4,18 @@ version = 4
 
 [[package]]
 name = "schemify-abi"
-version = "2.0.1"
-source = "git+https://github.com/Scouren/Schemify-Plugins?rev=7859734c2fdcb9c40596d427969fc16f3750b7d4#7859734c2fdcb9c40596d427969fc16f3750b7d4"
+version = "2.0.2"
+source = "git+https://github.com/Scouren/Schemify-Plugins?rev=b6b4db5b6145aa306302070abaafd0f2b192ccfb#b6b4db5b6145aa306302070abaafd0f2b192ccfb"
 
 [[package]]
 name = "schemify-format"
 version = "1.0.1"
-source = "git+https://github.com/Scouren/Schemify-Plugins?rev=7859734c2fdcb9c40596d427969fc16f3750b7d4#7859734c2fdcb9c40596d427969fc16f3750b7d4"
+source = "git+https://github.com/Scouren/Schemify-Plugins?rev=b6b4db5b6145aa306302070abaafd0f2b192ccfb#b6b4db5b6145aa306302070abaafd0f2b192ccfb"
 
 [[package]]
 name = "schemify-vcs"
 version = "1.0.1"
-source = "git+https://github.com/Scouren/Schemify-Plugins?rev=7859734c2fdcb9c40596d427969fc16f3750b7d4#7859734c2fdcb9c40596d427969fc16f3750b7d4"
+source = "git+https://github.com/Scouren/Schemify-Plugins?rev=b6b4db5b6145aa306302070abaafd0f2b192ccfb#b6b4db5b6145aa306302070abaafd0f2b192ccfb"
 dependencies = [
  "schemify-abi",
  "schemify-format",
