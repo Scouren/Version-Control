@@ -9,3 +9,9 @@ plugin version-control path version-control.wasm
   grant read_project
   grant write_project
   grant commands
+  grant network
+  grant read:P4PORT
+  grant read:P4USER
+  grant read:P4CLIENT
+  grant read:P4CONFIG
+  grant read:P4CHARSET
