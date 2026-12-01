@@ -12,3 +12,9 @@ grant spawn:p4 Runs p4 to read a Perforce workspace's status, diffs and history
 grant read_project Reads the design files it compares with their last committed version
 grant write_project Writes the blame file under .schemify and the merge-driver lines in .gitattributes
 grant commands Adds the Source control commands: show, refresh, diff, git.setup, vcs.show and vcs.annotate
+grant network Lets svn and p4 reach your server; git, jj and hg here use only local files
+grant read:P4PORT Names your Perforce server
+grant read:P4USER Names your Perforce user
+grant read:P4CLIENT Names your Perforce workspace
+grant read:P4CONFIG Names the file that holds your Perforce settings
+grant read:P4CHARSET Names your Perforce character set
