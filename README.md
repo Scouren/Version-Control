@@ -56,7 +56,7 @@ schemify.pack.add{ { path = "/path/to/Version-Control", grant = { "spawn:jj", "s
 | `crates/version-control/tests/real_git.rs` | The git row against real git: status, diff, show, log and annotate in a temporary repository. |
 | `build.sh` | Builds the module (wasm32, reproducible in `nix develop`). |
 
-The shared code lives in the Schemify SDK, [Scouren/Schemify-Plugins](https://github.com/Scouren/Schemify-Plugins), as the `schemify-vcs` crate (`sdk/rust/vcs`):
+The shared code lives in Schemify, as the [`schemify-vcs`](https://github.com/Scouren/Schemify/tree/main/sdk/vcs) crate:
 
 - the backend rows and their parsers, each tested on its tool's documented output;
 - the pane;

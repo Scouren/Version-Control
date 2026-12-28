@@ -13,9 +13,9 @@ rust-version = "1.95"
 repository = "https://github.com/Scouren/Version-Control"
 
 [workspace.dependencies]
-# Pinned to an SDK commit (Scouren/Schemify-Plugins); bump it with the SDK.
-schemify-abi = { git = "https://github.com/Scouren/Schemify-Plugins", rev = "b6b4db5b6145aa306302070abaafd0f2b192ccfb", features = ["guest"] }
-schemify-vcs = { git = "https://github.com/Scouren/Schemify-Plugins", rev = "b6b4db5b6145aa306302070abaafd0f2b192ccfb" }
+# Pinned to an SDK commit (Scouren/Schemify, sdk/); bump it with the SDK.
+schemify-abi = { git = "https://github.com/Scouren/Schemify", rev = "6537883a5fe05d57d65cfe2fee5fd9fb680f01bf", features = ["guest"] }
+schemify-vcs = { git = "https://github.com/Scouren/Schemify", rev = "6537883a5fe05d57d65cfe2fee5fd9fb680f01bf" }
 
 [workspace.lints.rust]
 # `deny`, not `forbid`: `guest::export!` allows `unsafe(no_mangle)` on its exports.
