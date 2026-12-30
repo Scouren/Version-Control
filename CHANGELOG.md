@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- A design file's diff names the part and says what changed: `M1: nfin 2 -> 8` in place of an id and
+  `[fields]`. In Schemify's text tab added and removed lines have their colours.
+- The pane's group title, its rows' letters and Refresh line up, with a margin at the pane's edge.
+
 ## 0.3.0
 
 - Ready for Schemify's sandbox: the programs run confined to the permissions you allow. New ones,
