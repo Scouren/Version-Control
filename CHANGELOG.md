@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- What changed since the last commit is drawn on the schematic: new is green, gone is red. A click on a
+  changed design file in the pane opens its drawing with Before and After, in place of a text diff.
+- The Source control icon counts the changed files, and the pane's letters have the Explorer's colours.
+- A large file no longer stops the plugin: files up to 900 KB are compared.
+
 ## 0.4.0
 
 - A design file's diff names the part and says what changed: `M1: nfin 2 -> 8` in place of an id and

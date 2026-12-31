@@ -6,9 +6,10 @@ Version control for [Schemify](https://github.com/Scouren), the schematic editor
 
 Each project gets:
 
-- **Source control pane:** the project's changed files, each with a letter: `M` modified, `A` added, `D` deleted, `R` renamed, `U` untracked. Click a row to open its diff.
+- **Source control pane:** the project's changed files, each with a letter: `M` modified, `A` added, `D` deleted, `R` renamed, `U` untracked. Click a row to see what changed. The icon counts them.
 - **Marks in the Explorer:** the same letter after each changed file.
-- **Diffs:** a design file (`.shcomp`, `.shprim`, `.shbench`) gets a diff object by object. Any other file gets its text diff.
+- **Changes on the drawing:** an open design file (`.shcomp`, `.shprim`, `.shbench`) shows what changed since the last commit, new in green and gone in red, while you edit it. View > Show turns the colours off.
+- **Diffs** of any other file, as text.
 - **Who changed each line,** for the blame view (the `vcs.annotate` convention in Schemify's `docs/plugins/vcs.md`).
 - **`git.setup`** (git only): sets up Schemify's semantic merge driver in the clone and writes the `.gitattributes` lines for design files. Commit `.gitattributes` so every clone shares it.
 
